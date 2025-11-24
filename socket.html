@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+  <h2>Rust WebSocket 聊天</h2>
+  <div id="msg"></div>
+  <input id="input" />
+  <script>
+    let ws = new WebSocket("ws://127.0.0.1:3030/ws");
+    ws.onmessage = e => {
+      let d = document.createElement("div");
+      d.textContent = e.data;
+      msg.appendChild(d);
+    };
+    input.addEventListener("keyup", e => {
+      if (e.key === "Enter") ws.send(input.value), input.value = "";
+    });
+  </script>
+</body>
+
+</html>
